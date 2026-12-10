@@ -18,7 +18,8 @@ document.querySelectorAll('[data-repair-form]').forEach((form) => {
   const params = new URLSearchParams(window.location.search);
   const requestedDevice = params.get('appareil');
   const requestedModel = params.get('modele');
-  if (['iPhone', 'iPad', 'MacBook'].includes(requestedDevice) && requestedModel) {
+  if (form.elements.appareil && form.elements.modele &&
+      ['iPhone', 'iPad', 'MacBook'].includes(requestedDevice) && requestedModel) {
     form.elements.appareil.value = requestedDevice;
     form.elements.modele.value = requestedModel.slice(0, 150);
   }
@@ -36,7 +37,8 @@ document.querySelectorAll('[data-repair-form]').forEach((form) => {
   form.addEventListener('formdata', ({ formData }) => {
     const firstName = formData.get('prenom').trim();
     const lastName = formData.get('nom').trim();
-    formData.set('_subject', ('Réparation — ' + firstName + ' ' + lastName).replace(/[\r\n]+/g, ' ').trim());
+    const subject = formData.get('_subject') || 'Réparation';
+    formData.set('_subject', (subject + ' — ' + firstName + ' ' + lastName).replace(/[\r\n]+/g, ' ').trim());
     // FormSubmit expects a separate field name for each attachment.
     const attachments = formData.getAll('photos').filter((file) => file.size > 0);
     formData.delete('photos');

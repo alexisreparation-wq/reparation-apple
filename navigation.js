@@ -20,19 +20,19 @@ if (typeof ResizeObserver === 'function') {
   new ResizeObserver(reserveMenuSpace).observe(siteMenu);
 }
 
-const appleMenu = siteMenu.querySelector('.site-nav-apple');
-if (appleMenu) {
-  const appleToggle = appleMenu.querySelector('summary');
-  document.addEventListener('click', (event) => {
-    if (appleMenu.open && !appleMenu.contains(event.target)) appleMenu.open = false;
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !appleMenu.open) return;
-    const returnFocus = appleMenu.contains(document.activeElement);
-    appleMenu.open = false;
-    if (returnFocus) {
-      event.preventDefault();
-      appleToggle.focus();
-    }
-  });
-}
+document.addEventListener('click', (event) => {
+  const openMenu = siteMenu.querySelector('.site-nav-group[open]');
+  if (openMenu && !openMenu.contains(event.target)) openMenu.open = false;
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const openMenu = siteMenu.querySelector('.site-nav-group[open]');
+  if (!openMenu) return;
+  const returnFocus = openMenu.contains(document.activeElement);
+  openMenu.open = false;
+  if (returnFocus) {
+    event.preventDefault();
+    openMenu.querySelector('summary').focus();
+  }
+});

@@ -100,16 +100,16 @@ html:has(.site-nav-slot) {
 body{margin:0;color-scheme:dark;font-family:"DM Sans",system-ui,sans-serif}
 .topbar{height:auto;min-height:90px;gap:24px;padding-block:22px;flex-wrap:wrap}
 .site-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
-.site-nav-apple { position: relative; }
-.site-nav-apple > summary {
+.site-nav-group { position: relative; }
+.site-nav-group > summary {
   display: flex;
   align-items: center;
   gap: 7px;
   list-style: none;
   cursor: pointer;
 }
-.site-nav-apple > summary::-webkit-details-marker { display: none; }
-.site-nav-apple > summary::after {
+.site-nav-group > summary::-webkit-details-marker { display: none; }
+.site-nav-group > summary::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -117,7 +117,7 @@ body{margin:0;color-scheme:dark;font-family:"DM Sans",system-ui,sans-serif}
   border-bottom: 1px solid currentColor;
   transform: translateY(-2px) rotate(45deg);
 }
-.site-nav-apple[open] > summary::after {
+.site-nav-group[open] > summary::after {
   transform: translateY(1px) rotate(225deg);
 }
 .site-nav-submenu {
@@ -134,13 +134,18 @@ body{margin:0;color-scheme:dark;font-family:"DM Sans",system-ui,sans-serif}
   background: var(--site-background, #0b0b0b);
   box-shadow: 0 10px 24px #0006;
 }
-.site-nav-apple[open] > .site-nav-submenu { display: grid; }
+.site-nav-group[open] > .site-nav-submenu { display: grid; }
 .site-nav .site-nav-submenu a { border-radius: 9px; }
-@media (max-width: 350px) {
-  .site-nav-submenu { inset-inline-start: -24px; }
+@media (max-width: 600px) {
+  .site-nav { position: relative; }
+  .site-nav-group { position: static; }
+  .site-nav-submenu {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
 }
 .site-nav :is(a, summary){padding:9px 11px;font-size:13px;border:1px solid transparent;border-radius:99px;color:#c9c6bf}
-.site-nav :is(a, summary):hover,.site-nav :is(a, summary)[aria-current="page"],.site-nav .site-nav-apple:has([aria-current="page"]) > summary{background:var(--acid);color:#111}
+.site-nav :is(a, summary):hover,.site-nav :is(a, summary)[aria-current="page"],.site-nav .site-nav-group:has([aria-current="page"]) > summary{background:var(--acid);color:#111}
 .call{border-color:#636363;color:#f3f0e9}.call:hover{background:var(--acid);color:#111}
 .site-footer{border-top:1px solid #353535;padding:25px 0;margin-top:35px}
 .site-footer .shell{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#aaa69f;font-size:12px}
