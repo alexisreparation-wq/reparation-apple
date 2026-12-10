@@ -45,5 +45,22 @@ document.querySelectorAll('[data-repair-form]').forEach((form) => {
     attachments.forEach((file, index) => formData.append('photo-' + (index + 1), file));
   });
 
+  const emailLink = form.querySelector('[data-montage-mail]');
+  if (emailLink) {
+    const recipient = emailLink.href.split('?')[0];
+    emailLink.addEventListener('click', () => {
+      const fields = Array.from(form.elements).filter((field) =>
+        field.type !== 'file' && field.labels?.length && field.value.trim()
+      );
+      const lines = fields.map((field) => {
+        const label = field.labels[0].textContent.trim().replace(/\s*\*$/, '');
+        return label + ' : ' + field.value.trim();
+      });
+      const subject = form.elements.namedItem('_subject').value;
+      const body = ['Bonjour,', '', 'Je souhaite un devis pour le montage de mon PC.', '', ...lines].join('\r\n');
+      emailLink.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
+
   form.querySelector('button[type="submit"]').disabled = false;
 });

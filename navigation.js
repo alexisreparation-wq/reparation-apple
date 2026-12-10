@@ -13,16 +13,27 @@ function reserveMenuSpace() {
   updatePinnedMenu();
 }
 
+function closeOpenMenu() {
+  const menu = siteMenu.querySelector('.site-nav-group[open]');
+  if (menu) menu.open = false;
+}
+
 siteMenuSlot.style.setProperty('--site-menu-top', siteMenuTop + 'px');
 reserveMenuSpace();
-window.addEventListener('scroll', updatePinnedMenu, {passive: true});
+window.addEventListener('scroll', () => {
+  updatePinnedMenu();
+  closeOpenMenu();
+}, {passive: true});
+window.addEventListener('pageshow', closeOpenMenu);
 if (typeof ResizeObserver === 'function') {
   new ResizeObserver(reserveMenuSpace).observe(siteMenu);
 }
 
 document.addEventListener('click', (event) => {
   const openMenu = siteMenu.querySelector('.site-nav-group[open]');
-  if (openMenu && !openMenu.contains(event.target)) openMenu.open = false;
+  if (openMenu && (!openMenu.contains(event.target) || event.target.closest('.site-nav-submenu a'))) {
+    openMenu.open = false;
+  }
 });
 
 document.addEventListener('keydown', (event) => {

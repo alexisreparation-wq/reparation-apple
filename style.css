@@ -362,3 +362,9 @@ input[type="file"]::file-selector-button {
     --button-transition-duration: 0s;
   }
 }
+
+.form-mail-link {
+  color: var(--acid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
