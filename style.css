@@ -78,7 +78,7 @@ html:has(.site-nav-slot) {
   margin-inline: auto;
   z-index: 10;
 }
-:where(.site-nav-slot.is-pinned) .site-nav a {
+:where(.site-nav-slot.is-pinned) .site-nav :is(a, summary) {
   background: var(--site-background, #0b0b0b);
 }
 @media (max-width: 760px) {
@@ -100,8 +100,47 @@ html:has(.site-nav-slot) {
 body{margin:0;color-scheme:dark;font-family:"DM Sans",system-ui,sans-serif}
 .topbar{height:auto;min-height:90px;gap:24px;padding-block:22px;flex-wrap:wrap}
 .site-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
-.site-nav a{padding:9px 11px;font-size:13px;border:1px solid transparent;border-radius:99px;color:#c9c6bf}
-.site-nav a:hover,.site-nav a[aria-current="page"]{background:var(--acid);color:#111}
+.site-nav-apple { position: relative; }
+.site-nav-apple > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+  cursor: pointer;
+}
+.site-nav-apple > summary::-webkit-details-marker { display: none; }
+.site-nav-apple > summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.site-nav-apple[open] > summary::after {
+  transform: translateY(1px) rotate(225deg);
+}
+.site-nav-submenu {
+  position: absolute;
+  z-index: 11;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  display: none;
+  gap: 5px;
+  width: 176px;
+  padding: 6px;
+  border: 1px solid var(--acid);
+  border-radius: 14px;
+  background: var(--site-background, #0b0b0b);
+  box-shadow: 0 10px 24px #0006;
+}
+.site-nav-apple[open] > .site-nav-submenu { display: grid; }
+.site-nav .site-nav-submenu a { border-radius: 9px; }
+@media (max-width: 350px) {
+  .site-nav-submenu { inset-inline-start: -24px; }
+}
+.site-nav :is(a, summary){padding:9px 11px;font-size:13px;border:1px solid transparent;border-radius:99px;color:#c9c6bf}
+.site-nav :is(a, summary):hover,.site-nav :is(a, summary)[aria-current="page"],.site-nav .site-nav-apple:has([aria-current="page"]) > summary{background:var(--acid);color:#111}
 .call{border-color:#636363;color:#f3f0e9}.call:hover{background:var(--acid);color:#111}
 .site-footer{border-top:1px solid #353535;padding:25px 0;margin-top:35px}
 .site-footer .shell{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#aaa69f;font-size:12px}
@@ -183,7 +222,7 @@ textarea{min-height:115px;resize:vertical}input:focus,textarea:focus,select:focu
 .service-image{position:relative;z-index:0;display:block;width:calc(100% + 50px);height:240px;object-fit:contain;background:#1a1a1a;margin:0 -25px 25px}
 .supported-models{display:block;margin-top:auto;padding-top:22px;color:#b9b5ae;font-size:11px;line-height:1.7}
 @media(max-width:1000px){.topbar{justify-content:center}.logo{margin-right:auto}.site-nav{order:3;flex-basis:100%}}
-@media(max-width:760px){.form-layout{grid-template-columns:1fr;gap:25px}.form-fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.repair-form{padding:22px}.site-nav{gap:3px;justify-content:flex-start}.site-nav a{font-size:12px;padding:9px}.page-calculator{padding-top:55px}.calc-grid{gap:30px}.topbar .call{font-size:10px;padding:10px}.price-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.form-layout{grid-template-columns:1fr;gap:25px}.form-fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.repair-form{padding:22px}.site-nav{gap:3px;justify-content:flex-start}.site-nav :is(a, summary){font-size:12px;padding:9px}.page-calculator{padding-top:55px}.calc-grid{gap:30px}.topbar .call{font-size:10px;padding:10px}.price-grid{grid-template-columns:1fr}}
 .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;padding-block:14px}
 .topbar>.logo{grid-column:1;grid-row:1;justify-self:start;margin:0}
 .topbar>:is(.site-nav,.site-nav-slot){grid-column:2;grid-row:1;order:initial;justify-content:center;flex-basis:auto}
@@ -262,7 +301,7 @@ textarea{min-height:115px;resize:vertical}input:focus,textarea:focus,select:focu
   --button-transition-duration: .18s;
 }
 
-:is(button, .button, .site-nav a, .trade-state, a.contact-card, .neon-panel) {
+:is(button, .button, .site-nav :is(a, summary), .trade-state, a.contact-card, .neon-panel) {
   border-color: var(--acid);
 }
 .hero-tariffs {
@@ -287,20 +326,20 @@ input[type="file"]::file-selector-button {
   color: inherit;
   cursor: pointer;
 }
-:is(button, .button, .site-nav a, .trade-state, a.contact-card),
+:is(button, .button, .site-nav :is(a, summary), .trade-state, a.contact-card),
 input[type="file"]::file-selector-button {
   transition: background-color var(--button-transition-duration),
     color var(--button-transition-duration),
     box-shadow var(--button-transition-duration),
     transform var(--button-transition-duration);
 }
-:is(button, .button, .site-nav a, a.contact-card):focus-visible {
+:is(button, .button, .site-nav :is(a, summary), a.contact-card):focus-visible {
   outline: 2px solid var(--acid);
   outline-offset: 3px;
 }
 
 @media (any-hover: hover) {
-  :is(button, .button, .site-nav a, .trade-state, a.contact-card):not(:disabled):hover {
+  :is(button, .button, .site-nav :is(a, summary), .trade-state, a.contact-card):not(:disabled):hover {
     box-shadow: var(--neon-shadow);
     transform: var(--button-hover-transform);
   }

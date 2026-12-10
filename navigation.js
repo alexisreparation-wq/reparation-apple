@@ -19,3 +19,20 @@ window.addEventListener('scroll', updatePinnedMenu, {passive: true});
 if (typeof ResizeObserver === 'function') {
   new ResizeObserver(reserveMenuSpace).observe(siteMenu);
 }
+
+const appleMenu = siteMenu.querySelector('.site-nav-apple');
+if (appleMenu) {
+  const appleToggle = appleMenu.querySelector('summary');
+  document.addEventListener('click', (event) => {
+    if (appleMenu.open && !appleMenu.contains(event.target)) appleMenu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !appleMenu.open) return;
+    const returnFocus = appleMenu.contains(document.activeElement);
+    appleMenu.open = false;
+    if (returnFocus) {
+      event.preventDefault();
+      appleToggle.focus();
+    }
+  });
+}
