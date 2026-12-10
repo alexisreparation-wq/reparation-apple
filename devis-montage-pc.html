@@ -15,6 +15,70 @@
 <div class="field"><label for="email">Votre e-mail *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
 <div class="field"><label for="usage">Usage principal *</label><select id="usage" name="usage" required><option value="">Choisissez une option</option><option>Jeux vidéo</option><option>Travail ou études</option><option>Création</option><option>Bureautique</option><option>Autre usage</option></select></div>
 <div class="field"><label for="budget">Budget estimé (€)</label><input id="budget" name="budget" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex. 900"></div>
+<div class="field">
+  <label for="processeur">Processeur</label>
+  <select id="processeur" name="processeur">
+    <option value="">Choisissez une option</option>
+    <option>AMD</option>
+    <option>Intel</option>
+    <option>Pas de préférence</option>
+  </select>
+</div>
+<div class="field">
+  <label for="carte-graphique">Carte graphique</label>
+  <select id="carte-graphique" name="carte-graphique">
+    <option value="">Choisissez une option</option>
+    <option>AMD</option>
+    <option>Intel</option>
+    <option>NVIDIA</option>
+    <option>Pas de préférence</option>
+  </select>
+</div>
+<div class="field">
+  <label for="type-stockage">Type de stockage</label>
+  <select id="type-stockage" name="type-stockage">
+    <option value="">Choisissez une option</option>
+    <option>SSD</option>
+    <option>M.2</option>
+    <option>Pas de préférence</option>
+  </select>
+</div>
+<div class="field">
+  <label for="capacite-stockage">Capacité de stockage</label>
+  <select id="capacite-stockage" name="capacite-stockage">
+    <option value="">Choisissez une option</option>
+    <option>500 GB</option>
+    <option>1 To</option>
+    <option>2 To</option>
+    <option>Plus de 2 To</option>
+  </select>
+</div>
+<div class="field">
+  <label for="rgb">Éclairage RGB</label>
+  <select id="rgb" name="rgb">
+    <option value="">Choisissez une option</option>
+    <option>Oui</option>
+    <option>Non</option>
+  </select>
+</div>
+<div class="field">
+  <label for="taille-pc">Taille du PC</label>
+  <select id="taille-pc" name="taille-pc">
+    <option value="">Choisissez une option</option>
+    <option>Petit</option>
+    <option>Moyen</option>
+    <option>Grand</option>
+  </select>
+</div>
+<div class="field wide">
+  <label for="couleur-boitier">Couleur du boîtier</label>
+  <select id="couleur-boitier" name="couleur-boitier">
+    <option value="">Choisissez une option</option>
+    <option>Noir</option>
+    <option>Blanc</option>
+    <option>Pas de préférence</option>
+  </select>
+</div>
 <div class="field wide"><label for="composants">Composants déjà disponibles</label><input id="composants" name="composants" maxlength="500" placeholder="Ex. boîtier et carte graphique"></div>
 <div class="field wide"><label for="message">Votre projet *</label><textarea id="message" name="message" maxlength="3000" placeholder="Indiquez vos attentes et les éléments que vous souhaitez inclure." required></textarea></div>
 <div class="field wide"><label for="photos">Photos de l’appareil (facultatif)</label><input id="photos" name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-describedby="photos-hint">
