@@ -13,9 +13,30 @@ function reserveMenuSpace() {
   updatePinnedMenu();
 }
 
+const serviceButtons = siteMenu.querySelectorAll('.site-nav-toggle');
+let openButton = null;
+
+function submenuFor(button) {
+  return document.getElementById(button.getAttribute('aria-controls'));
+}
+
 function closeOpenMenu() {
-  const menu = siteMenu.querySelector('.site-nav-group[open]');
-  if (menu) menu.open = false;
+  if (!openButton) return;
+  openButton.setAttribute('aria-expanded', 'false');
+  submenuFor(openButton).hidden = true;
+  openButton = null;
+}
+
+for (const button of serviceButtons) {
+  button.addEventListener('click', () => {
+    const shouldOpen = openButton !== button;
+    closeOpenMenu();
+    if (shouldOpen) {
+      openButton = button;
+      button.setAttribute('aria-expanded', 'true');
+      submenuFor(button).hidden = false;
+    }
+  });
 }
 
 siteMenuSlot.style.setProperty('--site-menu-top', siteMenuTop + 'px');
@@ -30,20 +51,26 @@ if (typeof ResizeObserver === 'function') {
 }
 
 document.addEventListener('click', (event) => {
-  const openMenu = siteMenu.querySelector('.site-nav-group[open]');
-  if (openMenu && (!openMenu.contains(event.target) || event.target.closest('.site-nav-submenu a'))) {
-    openMenu.open = false;
+  if (!openButton) return;
+  const group = openButton.parentElement;
+  if (!group.contains(event.target) || event.target.closest('.site-nav-submenu a')) {
+    closeOpenMenu();
+  }
+});
+
+siteMenu.addEventListener('focusout', (event) => {
+  if (openButton && event.relatedTarget && !openButton.parentElement.contains(event.relatedTarget)) {
+    closeOpenMenu();
   }
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-  const openMenu = siteMenu.querySelector('.site-nav-group[open]');
-  if (!openMenu) return;
-  const returnFocus = openMenu.contains(document.activeElement);
-  openMenu.open = false;
+  if (event.key !== 'Escape' || !openButton) return;
+  const button = openButton;
+  const returnFocus = button.parentElement.contains(document.activeElement);
+  closeOpenMenu();
   if (returnFocus) {
     event.preventDefault();
-    openMenu.querySelector('summary').focus();
+    button.focus();
   }
 });
