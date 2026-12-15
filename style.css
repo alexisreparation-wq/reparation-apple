@@ -116,21 +116,9 @@ body{margin:0;color-scheme:dark;font-family:"DM Sans",system-ui,sans-serif}
 .site-nav-group > .site-nav-toggle {
   display: flex;
   align-items: center;
-  gap: 7px;
   font-family: inherit;
   background: transparent;
   cursor: pointer;
-}
-.site-nav-group > .site-nav-toggle::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-}
-.site-nav-toggle[aria-expanded="true"]::after {
-  transform: translateY(1px) rotate(225deg);
 }
 .site-nav-submenu {
   position: absolute;
