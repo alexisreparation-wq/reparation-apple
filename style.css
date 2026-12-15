@@ -369,7 +369,7 @@ input[type="file"]::file-selector-button {
   text-underline-offset: 3px;
 }
 
-.tariff-drawer {
+.site-drawer {
   position: fixed;
   inset: 0 0 0 auto;
   margin: 0;
@@ -385,29 +385,29 @@ input[type="file"]::file-selector-button {
   box-shadow: var(--neon-shadow);
   overscroll-behavior: contain;
 }
-.tariff-drawer:not([open]) {
+.site-drawer:not([open]) {
   display: none;
 }
-.tariff-drawer::backdrop {
+.site-drawer::backdrop {
   background: rgb(0 0 0 / 55%);
   backdrop-filter: blur(7px);
 }
-html:has(.tariff-drawer[open]) {
+html:has(.site-drawer[open]) {
   overflow: hidden;
 }
-.tariff-drawer-header {
+.site-drawer-header {
   display: flex;
   gap: 12px;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 28px;
 }
-.tariff-drawer-header h2 {
+.site-drawer-header h2 {
   margin: 0;
   font: 700 clamp(28px, 6vw, 39px) / 1.05 "Playfair Display", Georgia, serif;
   letter-spacing: -.05em;
 }
-.tariff-drawer-close {
+.site-drawer-close {
   display: grid;
   place-items: center;
   width: 44px;
@@ -420,11 +420,11 @@ html:has(.tariff-drawer[open]) {
   cursor: pointer;
   font-size: 24px;
 }
-.tariff-drawer-options {
+.site-drawer-options {
   display: grid;
   gap: 14px;
 }
-.tariff-drawer-options .button {
+.site-drawer-options .button {
   --button-hover-background: var(--acid);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -432,17 +432,17 @@ html:has(.tariff-drawer[open]) {
   border-radius: 12px;
   font-size: 16px;
 }
-.tariff-drawer-options small {
+.site-drawer-options small {
   display: block;
   margin-top: 5px;
   font-size: 13px;
   font-weight: 400;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tariff-drawer[open] {
-    animation: tariff-drawer-enter .2s ease-out;
+  .site-drawer[open] {
+    animation: site-drawer-enter .2s ease-out;
   }
-  @keyframes tariff-drawer-enter {
+  @keyframes site-drawer-enter {
     from { transform: translateX(100%); }
     to { transform: translateX(0); }
   }
