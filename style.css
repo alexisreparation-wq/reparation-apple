@@ -31,15 +31,15 @@
       display: flex;
       width: max-content;
       min-width: 200%;
-      animation: ticker-scroll-right 45s linear infinite;
+      animation: ticker-scroll-left 45s linear infinite;
     }
     .ticker-track > span {
       flex: 1 0 auto;
     }
     /* Les deux moitiés de la piste ont le même contenu. */
-    @keyframes ticker-scroll-right {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
+    @keyframes ticker-scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
     @media (prefers-reduced-motion: reduce) {
       .ticker-track {
