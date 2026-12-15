@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Montage sur mesure, réparation et mise au point de PC de bureau sur devis. Consultez les prestations et demandez un tarif.">
+  <meta name="description" content="Consultez les tarifs de montage, de mise au point et de réparation de PC de bureau.">
   <title>Tarifs PC — Alexis Réparation</title>
-  <link rel="stylesheet" href="style.css?v=tarifs-pc">
+  <link rel="stylesheet" href="style.css?v=onglets-tarifs-pc">
   <script src="navigation.js?v=menus-lateraux" defer></script>
 </head>
 <body>
@@ -19,37 +19,58 @@
         <h1 class="page-title" id="pc-pricing-title">Tarifs PC de bureau</h1>
         <p>Le tarif dépend de votre configuration et de l’intervention. Vous recevez un devis avant le début des travaux.</p>
       </header>
+      <div class="pill-row" role="group" aria-label="Catégories de tarifs PC" id="pc-price-categories" hidden>
+        <button class="pill" type="button" aria-controls="tarifs-montage-pc">Tarifs montage</button>
+        <button class="pill" type="button" aria-controls="tarifs-mise-au-point-pc">Tarifs mise au point</button>
+        <button class="pill" type="button" aria-controls="tarifs-reparation-pc">Tarifs réparation</button>
+      </div>
       <div class="price-grid">
-        <article class="price-card neon-panel">
+        <article class="price-card neon-panel" id="tarifs-montage-pc">
           <h2>Montage PC</h2>
           <dl>
             <div class="rate"><dt>Montage avec vos composants</dt><dd>Sur devis</dd></div>
             <div class="rate"><dt>Configuration sur mesure</dt><dd>Sur devis</dd></div>
           </dl>
-          <a class="button" href="devis-montage-pc.html">Demander un devis de montage →</a>
         </article>
-        <article class="price-card neon-panel">
-          <h2>Réparation PC</h2>
-          <dl>
-            <div class="rate"><dt>Panne de démarrage ou écran noir</dt><dd>Sur devis</dd></div>
-            <div class="rate"><dt>Plantages ou redémarrages</dt><dd>Sur devis</dd></div>
-            <div class="rate"><dt>Remplacement d’un composant</dt><dd>Sur devis</dd></div>
-          </dl>
-          <a class="button" href="reparation-pc.html">Demander une réparation →</a>
-        </article>
-        <article class="price-card neon-panel">
+        <article class="price-card neon-panel" id="tarifs-mise-au-point-pc">
           <h2>Mise au point PC</h2>
           <dl>
             <div class="rate"><dt>Réglages de performance</dt><dd>Sur devis</dd></div>
             <div class="rate"><dt>Réglages du bruit et de la chauffe</dt><dd>Sur devis</dd></div>
             <div class="rate"><dt>Stabilité et mise à jour des pilotes</dt><dd>Sur devis</dd></div>
           </dl>
-          <a class="button" href="mise-au-point-pc.html">Demander une mise au point →</a>
+        </article>
+        <article class="price-card neon-panel" id="tarifs-reparation-pc">
+          <h2>Réparation PC</h2>
+          <dl>
+            <div class="rate"><dt>Panne de démarrage ou écran noir</dt><dd>Sur devis</dd></div>
+            <div class="rate"><dt>Plantages ou redémarrages</dt><dd>Sur devis</dd></div>
+            <div class="rate"><dt>Remplacement d’un composant</dt><dd>Sur devis</dd></div>
+          </dl>
         </article>
       </div>
     </div>
   </section>
 </main>
 <footer class="site-footer"><div class="shell"><span>© 2026 Alexis Réparation · Réparation Apple indépendante</span><a href="contact.html">Contact · 24h/24, 7j/7</a></div></footer>
+<script>
+  const pcPriceCategories = document.getElementById('pc-price-categories');
+  const pcPriceButtons = pcPriceCategories.querySelectorAll('button');
+
+  function showPCPriceCategory(activeButton) {
+    for (const button of pcPriceButtons) {
+      const active = button === activeButton;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+
+  for (const button of pcPriceButtons) {
+    button.addEventListener('click', () => showPCPriceCategory(button));
+  }
+  showPCPriceCategory(pcPriceButtons[0]);
+  pcPriceCategories.hidden = false;
+</script>
 </body>
 </html>

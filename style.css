@@ -456,11 +456,15 @@ html:has(.site-drawer[open]) {
   color: #c2c0ba;
   line-height: 1.6;
 }
+.pc-pricing .pill-row[hidden] {
+  display: none;
+}
+.pc-pricing .price-grid {
+  grid-template-columns: minmax(0, 620px);
+}
 .pc-pricing .price-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   min-width: 0;
+  min-height: 0;
   border-color: var(--acid);
   border-radius: 12px;
 }
@@ -470,16 +474,11 @@ html:has(.site-drawer[open]) {
   letter-spacing: -.04em;
 }
 .pc-pricing dl {
-  align-self: stretch;
-  margin: 16px 0 24px;
+  margin: 16px 0 0;
 }
 .pc-pricing dd {
   flex: none;
   margin: 0;
   color: var(--acid);
   font-weight: 700;
-}
-.pc-pricing .button {
-  --button-hover-background: var(--acid);
-  margin-top: auto;
 }
