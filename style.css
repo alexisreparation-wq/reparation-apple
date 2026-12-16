@@ -225,7 +225,40 @@ textarea{min-height:115px;resize:vertical}input:focus,textarea:focus,select:focu
 .form-note,.form-status{font-size:13px;color:#bbb8b0;line-height:1.6}.form-status{color:var(--acid)}
 .service{justify-content:flex-start;padding:0 25px 25px;min-height:0}.service:before{display:none}
 .service-image{position:relative;z-index:0;display:block;width:calc(100% + 50px);height:240px;object-fit:contain;background:#1a1a1a;margin:0 -25px 25px}
-.supported-models{display:block;margin-top:auto;padding-top:22px;color:#b9b5ae;font-size:11px;line-height:1.7}
+.service-image--photo { object-fit: cover; }
+.service-image--apple {
+  isolation: isolate;
+  overflow: hidden;
+}
+.service-image--apple > :is(img, svg) {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+}
+.service-apple-ipad {
+  left: 3%;
+  top: 17%;
+  width: 52%;
+  height: 66%;
+}
+.service-apple-macbook {
+  right: 3%;
+  top: 13%;
+  width: 63%;
+  height: 76%;
+}
+.service-apple-iphone {
+  left: 23%;
+  bottom: 10%;
+  width: 26%;
+  height: 67%;
+}
+.service ul { margin-bottom: 22px; }
+.service-link {
+  align-self: flex-start;
+  margin-top: auto;
+  --button-hover-background: var(--acid);
+}
 @media(max-width:1000px){.topbar{justify-content:center}.logo{margin-right:auto}.site-nav{order:3;flex-basis:100%}}
 @media(max-width:760px){.form-layout{grid-template-columns:1fr;gap:25px}.form-fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.repair-form{padding:22px}.site-nav{gap:3px;justify-content:flex-start}.site-nav :is(a, .site-nav-toggle){font-size:12px;padding:9px}.page-calculator{padding-top:55px}.calc-grid{gap:30px}.topbar .call{font-size:10px;padding:10px}.price-grid{grid-template-columns:1fr}}
 .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;padding-block:14px}
